@@ -1,81 +1,42 @@
-# Sistema de Recomendación de Contenidos para Diario Digital
+# Recomendador de contenidos para un diario digital
 
-Este proyecto implementa un sistema de recomendación avanzado que utiliza técnicas de aprendizaje automático y análisis de datos para personalizar y mejorar la experiencia de lectura de los usuarios en un diario digital.
+Trabajo final en grupo del Posgrado en Ciencia de Datos (UCEMA, 2024). Propone qué secciones mostrarle a cada lector de un diario digital a partir de su historial de navegación.
 
-## Funcionalidades
+## Enfoque
 
-- **Recuperación de Datos:** Extrae información de navegación y preferencias de usuarios desde una base de datos.
-- **Procesamiento de Datos:** Prepara y procesa los datos para el análisis y modelado.
-- **Generación de Recomendaciones:** Utiliza modelos como XGBoost y técnicas de filtrado colaborativo para generar recomendaciones personalizadas.
-- **Evaluación de Recomendaciones:** Mide la eficacia de las recomendaciones a través de métricas como precisión y recall.
+El sistema combina tres fuentes de recomendación y arma una lista final de hasta 6 secciones por usuario:
 
-## Estructura del Proyecto
+1. **Usuarios similares:** matriz usuario × sección y similitud del coseno (`scikit-learn`, `scipy`).
+2. **Modelo supervisado:** un modelo entrenado con XGBoost a partir del perfil de lectura del usuario.
+3. **Historial propio:** las secciones que el usuario más leyó en sus últimos días activos.
 
-## Módulos del Proyecto
+La evaluación usa validación cruzada (`KFold`) y la métrica MAR@k, comparando lo recomendado con lo que el usuario leyó después.
 
-### Entrenador del Modelo
-- **`m_main_entrenamiento`**: Script principal para el proceso de entrenamiento del modelo.
-- **`m_carga_datos`**: Carga y prepara los datos para el entrenamiento.
-- **`m_entrenar_modelo`**: Entrena el modelo de machine learning utilizando XGBoost.
-- **`m_evaluar_modelo`**: Evalúa el rendimiento del modelo entrenado.
+Además incluye una herramienta chica de apoyo a SEO que consulta Google Trends para Argentina (`pytrends`).
 
-### Accuracy del Modelo
-- **`m_main_accuracy`**: Calcula la precisión global del modelo.
-- **`m_recomendador_accuracy`**: Específico para evaluar la precisión del módulo de recomendación.
+## Archivos
 
-### Recomendador
-- **`m_main_recomendacion.py`**: Controlador principal para las recomendaciones.
-- **`m_crear_perfil_random.py`**: Genera perfiles de usuario aleatorios para pruebas.
-- **`m_recomendador.py`**: Implementa la lógica de recomendación basada en los perfiles de usuario.
+| Archivo | Qué hace |
+|---|---|
+| `main.py` | Arma la matriz usuario × sección, genera y combina las recomendaciones y las evalúa. |
+| `m_cargar_datos.py` | Descarga y prepara los datos de navegación. |
+| `m_config.py` | Configuración (origen de los datos). |
+| `m_crear_perfil_random.py` | Crea perfiles de usuario de prueba. |
+| `m_recomendador.py` | Carga el modelo entrenado y genera recomendaciones. |
+| `SEO_Trends.py` | Interfaz `tkinter` para ver tendencias y búsquedas relacionadas en Google Trends. |
 
-### Configuración
-- **`m_config`**: Contiene las configuraciones utilizadas por todos los módulos del sistema.
+El modelo entrenado (`modelo_entrenado.pkl`) no está en el repositorio por su tamaño.
 
-### Analizador de Variables
-- **`analisis_variables_relevantes`**: Analiza qué variables son más importantes para el modelo.
+## Cómo correrlo
 
-### Optimizador de Hiperparámetros
-- **`optimizador_hiperparametros`**: Ajusta los hiperparámetros del modelo para optimizar su rendimiento.
+Requiere Python 3.10.
 
-├── scripts/
-│ ├── m_main_entrenamiento.py
-│ ├── m_carga_datos.py
-│ ├── m_entrenar_modelo.py
-│ ├── m_evaluar_modelo.py
-│ ├── m_main_accuracy.py
-│ ├── m_recomendador_accuracy.py
-│ ├── m_main_recomendacion.py
-│ ├── m_crear_perfil_random.py
-│ ├── m_recomendador.py
-│ ├── m_config.py
-│ ├── analisis_variables_relevantes.py
-│ └── optimizador_hiperparametros.py
-├── scripts/
-  ├──SEO_Trends.py
+```bash
+pip install -r requirements.txt
+python main.py          # recomendador y evaluación
+python SEO_Trends.py    # herramienta de tendencias
+```
 
-Archivo PKL
-https://drive.google.com/drive/folders/1GyJZ7m6oZS7Nu_WE_AQfjqDd7G929j26?usp=sharing
+## Stack
 
-
-## Uso SEO
-
-Para ejecutar el sistema de SEO:
-
-1. Instala las dependencias con `pip install -r requirements.txt`.
-2. Configura las variables necesarias
-3. Ejecuta los scripts correspondientes.
-
-## Uso RECOMENDADOR
-
-Para ejecutar el sistema de SEO:
-
-1. Configura las variables necesarias
-2. Ejecuta los scripts correspondientes.
-
-## Contribución
-
-Para contribuir al proyecto, por favor haz fork del repositorio, crea una rama, aplica tus cambios y envía un pull request para su revisión.
-
-
-
-
+Python · pandas · NumPy · scikit-learn · SciPy · XGBoost · pytrends
